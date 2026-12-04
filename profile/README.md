@@ -32,7 +32,10 @@ These details help us assess whether we can support your release in a pilot:
 
 1. Compare each delivered file's SHA-256 checksum with the value in your candidate handoff. If a checksum is missing or doesn't match, stop before building. Pin the layer or patch overlay to the Git revision in the same handoff.
 2. For each CVE, read its status record (VEX) alongside the reference build and test results. If an agreed check failed or wasn't run, the case stays open.
-3. Trace the affected package from your final image's manifest to its build records. Check the source revision and applied patches for the fix; a backport can leave the upstream version unchanged. Test that image on your hardware before signing it. Passing reference tests do not establish that the fix is in your image.
+3. Check what the reference status means for your final image:
+   - **Not affected:** Check whether the reason in the VEX record holds for your build. A feature excluded from the reference build may be enabled in yours. If you can't confirm the reason applies, leave your product's status open.
+   - **Fixed:** Trace the affected package from your image's manifest to its build records. Check the source revision and applied patches for the fix; a backport can leave the upstream version unchanged. Passing reference tests do not establish that the fix is in your image.
+4. Test your final image on your hardware before signing it.
 
 ## Public engineering work
 
