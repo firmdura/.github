@@ -30,7 +30,9 @@ These details help us assess whether we can support your release in a pilot:
 
 ## Reviewing a pilot handoff
 
-1. Compare each delivered file's SHA-256 checksum with the value in your candidate handoff. If a checksum is missing or doesn't match, stop before building. Pin the layer or patch overlay to the Git revision in the same handoff.
+1. Verify the delivered files against the SHA-256 checksums in your candidate handoff.
+   - If the handoff includes a `sha256sum`-format list, run `sha256sum -c path/to/list` from the directory the listed paths are relative to. An `OK` line means the named file matched. The command can succeed even if another delivered file is missing from the list.
+   - Stop before building if any delivered file lacks a checksum or doesn't match its entry. Pin the layer or patch overlay to the Git revision in the same handoff.
 2. For each CVE, read its status record (VEX) alongside the reference build and test results. If an agreed check failed or wasn't run, the case stays open.
 3. Check what the reference status means for your final image:
    - **Not affected:** Check whether the reason in the VEX record holds for your build. A feature excluded from the reference build may be enabled in yours. If you can't confirm the reason applies, leave your product's status open.
